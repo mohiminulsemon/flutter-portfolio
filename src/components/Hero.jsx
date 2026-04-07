@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowRight } from "react-icons/fi";
+import profileImg from "../assets/portfolio.png";
 
 const fadeUp = { hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0 } };
 const stagger = { show: { transition: { staggerChildren: 0.12 } } };
@@ -46,12 +47,12 @@ export default function Hero() {
         WebkitMaskImage: "radial-gradient(ellipse 70% 70% at 50% 50%, black 40%, transparent 100%)",
       }} />
 
-      <div style={{ maxWidth: 1100, margin: "0 auto", width: "100%", zIndex: 1 }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", width: "100%", zIndex: 1, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 48 }}>
         <motion.div
           variants={stagger}
           initial="hidden"
           animate="show"
-          style={{ maxWidth: 680 }}
+          style={{ flex: 1, maxWidth: 620 }}
         >
           {/* Badge */}
           <motion.div variants={fadeUp}>
@@ -156,12 +157,80 @@ export default function Hero() {
             ))}
           </motion.div>
         </motion.div>
+
+        {/* Profile Picture */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
+          style={{ flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}
+          className="hero-photo-wrapper"
+        >
+          <div style={{
+            position: "relative",
+            width: 300,
+            height: 300,
+          }}>
+            {/* Outer glow ring */}
+            <div style={{
+              position: "absolute",
+              inset: -3,
+              borderRadius: "50%",
+              background: "var(--accent-gradient)",
+              zIndex: 0,
+              filter: "blur(1px)",
+            }} />
+            {/* Inner white/surface gap */}
+            <div style={{
+              position: "absolute",
+              inset: 3,
+              borderRadius: "50%",
+              background: "var(--bg)",
+              zIndex: 1,
+            }} />
+            {/* Photo */}
+            <img
+              src={profileImg}
+              alt="Mohiminul Islam"
+              style={{
+                position: "absolute",
+                inset: 7,
+                width: "calc(100% - 14px)",
+                height: "calc(100% - 14px)",
+                borderRadius: "50%",
+                objectFit: "cover",
+                objectPosition: "center top",
+                zIndex: 2,
+                display: "block",
+              }}
+            />
+            {/* Subtle bottom shadow/glow */}
+            <div style={{
+              position: "absolute",
+              bottom: -20,
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "70%",
+              height: 30,
+              borderRadius: "50%",
+              background: "var(--accent)",
+              opacity: 0.18,
+              filter: "blur(16px)",
+              zIndex: 0,
+            }} />
+          </div>
+        </motion.div>
       </div>
 
       <style>{`
         @keyframes pulse {
           0%, 100% { opacity: 1; }
           50% { opacity: 0.4; }
+        }
+        @media (max-width: 768px) {
+          .hero-photo-wrapper {
+            display: none !important;
+          }
         }
       `}</style>
     </section>
